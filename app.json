@@ -1,17 +1,19 @@
 {
   "expo": {
-    "name": "lesson01",
+    "name": "Peduli Kemasyarakatan",
     "slug": "lesson01",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "lesson01",
+    "scheme": "peduli-kemasyarakatan",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.developer.pedulikemasyarakatan",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -43,6 +45,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0f12f204-b995-404a-acd7-2b5eacec2b9e"
+      }
+    },
+    "owner": "ahmadzanisy"
   }
 }

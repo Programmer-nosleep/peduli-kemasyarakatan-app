@@ -4,6 +4,8 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { ComplaintProvider } from '@/context/ComplaintContext';
+import { AppProvider } from '@/context/AppContext';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -12,12 +14,19 @@ export const unstable_settings = {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
-  return (
+  return ( 
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
+      <AppProvider>
+        <Stack>
+          <Stack.Screen name="index" options={{ title: "Pilih Peran" }} />
+          <Stack.Screen name="citizen/index" options={{ title: "Masyarakat" }} />
+          <Stack.Screen name="citizen/create" options={{ title: "Buat Pengaduan" }} />
+          <Stack.Screen name="admin/index" options={{ title: "Admin" }} />
+          <Stack.Screen name="officer/index" options={{ title: "Petugas" }} />
+          <Stack.Screen name="leader/index" options={{ title: "Pimpinan" }} />
+          <Stack.Screen name="complaints/[id]" options={{ title: "Detail Pengaduan" }} />
+        </Stack>
+      </AppProvider>
       <StatusBar style="auto" />
     </ThemeProvider>
   );
